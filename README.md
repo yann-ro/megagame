@@ -20,12 +20,17 @@ uv run pytest                  # les tests
 
 ## Publier
 
+**Site web :** chaque push sur `main` lance les tests puis publie le site sur GitHub Pages
+(`.github/workflows/pages.yml`). Il faut une seule fois choisir **GitHub Actions** comme source
+dans **Settings → Pages** du dépôt. L'application tourne entièrement dans le navigateur du
+visiteur, qui a donc sa propre progression.
+
 ```bash
-uv run flet publish src/main.py   # site statique dans dist/
+uv run flet publish            # le même site, dans dist/
 uv run flet build ipa          # application iPhone (Mac + Xcode + compte développeur Apple)
 ```
 
-Ces deux commandes n'ont pas encore été validées de bout en bout.
+La version iPhone n'a pas encore été validée de bout en bout.
 
 ## Organisation
 

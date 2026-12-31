@@ -7,3 +7,4 @@ dist/
 storage/
 .DS_Store
 .env
+.flet/

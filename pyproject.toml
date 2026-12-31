@@ -23,5 +23,9 @@ org = "com.megagame"
 product = "Megagame"
 icon_background = "#231F28"
 
+# GitHub Pages ne sert que des fichiers : avec « path », recharger /activity/… donnerait une 404.
+[tool.flet.web]
+route_url_strategy = "hash"
+
 [tool.flet.app]
 path = "src"
