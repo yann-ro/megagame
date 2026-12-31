@@ -1,0 +1,27 @@
+[project]
+name = "megagame"
+version = "0.1.0"
+description = "Suis ton niveau dans n'importe quelle discipline, comme dans un jeu"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["flet>=1.2.3,<2"]
+
+[dependency-groups]
+dev = [
+    "flet-cli>=1.2.3,<2",
+    "flet-desktop>=1.2.3,<2",
+    "flet-web>=1.2.3,<2",
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.flet]
+org = "com.megagame"
+product = "Megagame"
+icon_background = "#231F28"
+
+[tool.flet.app]
+path = "src"
