@@ -109,7 +109,7 @@ def activity_card(activity: Activity, width: float) -> ft.Control:
                     activity.name,
                     font_family=style.TITLE,
                     weight=ft.FontWeight.BOLD,
-                    size=width * (0.066 if level == 5 else 0.075),
+                    size=width * 0.066,
                     color=style.INK,
                     text_align=ft.TextAlign.CENTER,
                     max_lines=2,
