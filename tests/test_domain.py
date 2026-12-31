@@ -27,7 +27,7 @@ def activity(n=3):
 
 def test_current_level_is_first_unfinished():
     a = activity()
-    assert a.current_level == 1
+    assert a.current_level == 1 and a.rank == 0
     a.levels[0].toggle(0)
     a.levels[0].toggle(1)
     assert a.current_level == 2
@@ -35,6 +35,20 @@ def test_current_level_is_first_unfinished():
         level.toggle(0)
         level.toggle(1)
     assert a.current_level == 3 and a.mastered
+
+
+def test_rank_is_last_finished_level_and_drops_when_unchecked():
+    a = activity()
+    for level in a.levels:
+        level.toggle(0)
+        level.toggle(1)
+    assert a.rank == 3
+    a.levels[2].toggle(0)
+    assert a.rank == 2 and not a.mastered
+    a.levels[0].toggle(1)
+    assert a.rank == 0
+    a.levels[0].toggle(1)
+    assert a.rank == 2
 
 
 @pytest.mark.parametrize("n", [2, 6])
@@ -65,6 +79,7 @@ def test_edit_keeps_progress_of_unchanged_lines():
 
 def test_seed_matches_slides():
     assert [a.current_level for a in seed_activities()] == [4, 1, 5, 3]
+    assert [a.rank for a in seed_activities()] == [3, 0, 4, 2]
 
 
 def test_store_round_trip_and_delete():

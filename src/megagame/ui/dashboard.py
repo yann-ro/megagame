@@ -39,7 +39,8 @@ def dashboard_view(app: App) -> ft.View:
         detail.value = (
             "Tous les levels sont terminés"
             if activity.mastered
-            else f"Level {activity.current_level} : {level.done_count} / {level.total} objectifs"
+            else f"Vers le level {activity.current_level} : "
+            f"{level.done_count} / {level.total} objectifs"
         )
         bar.value = level.done_count / level.total if level.total else 0
         bar.opacity = 1

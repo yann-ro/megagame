@@ -7,13 +7,16 @@ from typing import TYPE_CHECKING
 import flet as ft
 
 from ..models import Activity
-from ..themes import get_theme
+from ..themes import Rank, get_theme
 from . import style
 from .card import activity_card, character
 from .carousel import Carousel
 
 if TYPE_CHECKING:
     from .app import App
+
+
+UNRANKED = Rank("Sans rang", style.SURFACE, style.TEXT)
 
 
 def detail_view(app: App, activity: Activity) -> ft.View:
@@ -25,7 +28,7 @@ def detail_view(app: App, activity: Activity) -> ft.View:
     header = ft.Container(padding=ft.Padding.symmetric(horizontal=8, vertical=4))
 
     def draw_header() -> None:
-        rank = theme.ranks[activity.current_level - 1]
+        rank = theme.ranks[activity.rank - 1] if activity.rank else UNRANKED
         header.bgcolor = rank.color
         header.content = ft.SafeArea(
             avoid_intrusions_bottom=False,
@@ -113,17 +116,23 @@ def detail_view(app: App, activity: Activity) -> ft.View:
         if carousel.index != index:  # toucher un panneau du second plan l'amène devant
             await carousel.go(index)
             return
-        before, was_mastered = activity.current_level, activity.mastered
+        before = activity.rank
         activity.levels[index].toggle(position, child)
         draw_panel(index)
         draw_header()
         app.page.update()
         await app.store.save()
-        if activity.current_level > before or (activity.mastered and not was_mastered):
-            level_up()
+        if activity.rank > before:
+            announce("Activité maîtrisée !" if activity.mastered else "Level up !")
+        elif activity.rank < before:
+            announce("Level down…")
 
-    def level_up() -> None:
-        rank = theme.ranks[activity.current_level - 1]
+    def announce(title: str) -> None:
+        message = (
+            f"Tu es maintenant {theme.ranks[activity.rank - 1].title}"
+            if activity.rank
+            else "Termine le level 1 pour retrouver un rang"
+        )
 
         async def resume() -> None:
             app.page.pop_dialog()
@@ -133,7 +142,7 @@ def detail_view(app: App, activity: Activity) -> ft.View:
             ft.AlertDialog(
                 bgcolor=style.BG,
                 title=ft.Text(
-                    "Activité maîtrisée !" if activity.mastered else "Level up !",
+                    title,
                     font_family=style.TITLE, color=style.GOLD,
                     text_align=ft.TextAlign.CENTER,
                 ),
@@ -142,7 +151,7 @@ def detail_view(app: App, activity: Activity) -> ft.View:
                     horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                     controls=[
                         activity_card(activity, max(110, min(210, (height - 330) / 1.81))),
-                        ft.Text(f"Tu es maintenant {rank.title}", size=18,
+                        ft.Text(message, size=18,
                                 font_family=style.BODY, color=style.TEXT),
                     ],
                 ),

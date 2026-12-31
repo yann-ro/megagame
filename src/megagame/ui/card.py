@@ -9,8 +9,19 @@ from . import style
 RATIO = 1.81  # hauteur / largeur des cadres
 
 
+# Voile gris posé sur la carte tant qu'aucun rang n'est obtenu.
+LOCKED = {
+    "color": ft.Colors.with_opacity(0.65, "#6E6A72"),
+    "color_blend_mode": ft.BlendMode.SRC_A_TOP,
+}
+
+
 def character(
-    activity: Activity, level: int, size: float, height: float | None = None
+    activity: Activity,
+    level: int,
+    size: float,
+    height: float | None = None,
+    locked: bool = False,
 ) -> ft.Control:
     """Le personnage du level, ou un blason à l'initiale si l'activité n'a pas de skin."""
     theme = get_theme(activity.theme)
@@ -21,6 +32,7 @@ def character(
             width=size,
             height=height or size,
             gapless_playback=True,
+            **(LOCKED if locked else {}),
         )
     rank = theme.ranks[level - 1]
     side = size * 0.72
@@ -50,8 +62,10 @@ def character(
     )
 
 
-def activity_card(activity: Activity, width: float, level: int | None = None) -> ft.Control:
-    level = level or activity.current_level
+def activity_card(activity: Activity, width: float) -> ft.Control:
+    """La carte au rang obtenu ; sans rang, la carte du level 1 reste grisée."""
+    locked = activity.rank == 0
+    level = activity.rank or 1
     height = width * RATIO
     theme = get_theme(activity.theme)
     # La couronne du dernier cadre descend dans la fenêtre : on baisse le contenu.
@@ -74,7 +88,7 @@ def activity_card(activity: Activity, width: float, level: int | None = None) ->
                 height=height * (0.6 - top),
                 alignment=ft.Alignment.CENTER,
                 content=character(
-                    activity, level, width * 0.6, height * (0.6 - top)
+                    activity, level, width * 0.6, height * (0.6 - top), locked
                 ),
             ),
             ft.Image(
@@ -83,6 +97,7 @@ def activity_card(activity: Activity, width: float, level: int | None = None) ->
                 height=height,
                 fit=ft.BoxFit.FILL,
                 gapless_playback=True,
+                **(LOCKED if locked else {}),
             ),
             ft.Container(
                 left=width * 0.23,

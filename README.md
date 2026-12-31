@@ -36,14 +36,16 @@ La version iPhone n'a pas encore été validée de bout en bout.
 
 | Fichier | Rôle |
 | --- | --- |
-| `src/megagame/models.py` | activités, levels, objectifs, calcul du level en cours |
+| `src/megagame/models.py` | activités, levels, objectifs, calcul du rang |
 | `src/megagame/themes.py` | thèmes, rangs, cadres et personnages |
 | `src/megagame/prompts.py` | prompt de génération des personnages |
 | `src/megagame/storage.py` | sauvegarde sur l'appareil |
 | `src/megagame/seed.py` | activités d'exemple du premier lancement |
 | `src/megagame/ui/` | dashboard, détail, formulaire |
 
-Le level en cours est le premier dont tous les objectifs ne sont pas cochés.
+Le rang affiché sur la carte est le dernier level terminé, sans level incomplet avant lui. Tant que
+le level 1 n'est pas terminé, la carte est grisée. Décocher un objectif d'un level terminé fait
+redescendre.
 
 ## Ajouter un thème ou un personnage
 

@@ -120,6 +120,11 @@ class Activity:
         return len(self.levels)
 
     @property
+    def rank(self) -> int:
+        """Le rang obtenu : le dernier level terminé, sans trou avant lui (0 au départ)."""
+        return len(self.levels) if self.mastered else self.current_level - 1
+
+    @property
     def mastered(self) -> bool:
         return all(level.complete for level in self.levels)
 
